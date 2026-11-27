@@ -1,163 +1,162 @@
+# 📚 PustakaKu — Manajemen Perpustakaan Digital
 
-# 📚 PustakaKu - Sistem Manajemen Perpustakaan Digital
-> **Fullstack CRUD dengan Express.js, Prisma ORM 7, dan Cloud Database Neon PostgreSQL (Serverless)**
+Aplikasi fullstack pengelolaan koleksi buku perpustakaan yang melanjutkan proyek Week 10 (**Express.js + Prisma ORM + Neon PostgreSQL**) dengan antarmuka modern berbasis **React** dan **Tailwind CSS** (Tugas Week 14).
 
----
-
-## 📑 Dokumen Laporan Evidence Lengkap
-Dokumen laporan evidence pengujian dan pembuktian perubahan database dapat dilihat di:
-👉 **[LAPORAN_EVIDENCE.md](LAPORAN_EVIDENCE.md)**
-
-Laporan tersebut berisi:
-- ✅ **Screenshot Skenario Antarmuka (GET, SEARCH, FILTER, POST, PUT, DELETE)**
-- ✅ **Screenshot Perubahan Database Neon PostgreSQL (Before - After untuk setiap operasi)**
-- ✅ **Tabel Analisis dan Perbandingan Data Before vs After**
-- ✅ **Spesifikasi Arsitektur, Konfigurasi Prisma, dan Endpoint Controller**
+Alur data aplikasi:
+`React (Fetch API) → Express REST API → Prisma ORM → Neon PostgreSQL`
 
 ---
 
-## 🌟 Fitur Utama & Pembuktian CRUD (Prisma & Neon PostgreSQL)
+## ✨ Fitur Utama
 
-1. **GET (Menampilkan Seluruh Data dari Neon)**
-   - Mengambil seluruh koleksi buku langsung dari tabel cloud database Neon PostgreSQL melalui Prisma ORM (`GET /api/books`).
-   - Menampilkan data secara dinamis ke tabel interaktif lengkap dengan ID, judul, penulis, kategori, tahun, stok, dan status.
-   - Dashboard statistik real-time: Total Judul, Total Stok, Jumlah Kategori, dan Buku Siap Pinjam.
-   - Fitur pencarian (*live search*) dan penyaringan (*filter kategori*).
-
-2. **POST (Menambahkan Data melalui Form ke Neon)**
-   - Formulir tambah buku dengan validasi input.
-   - Request `POST /api/books` dieksekusi dengan Prisma `prisma.book.create()`.
-   - Menghasilkan ID unik otomatis (`BK-XXX`) dan notifikasi sukses (toast).
-
-3. **PUT (Mengubah Data melalui Fitur Edit)**
-   - Tombol **"✏️ Edit"** di setiap baris memunculkan modal pop-up dengan input terisi otomatis.
-   - Request `PUT /api/books/:id` memperbarui record di Neon PostgreSQL dengan `prisma.book.update()`.
-   - Data tabel dan statistik langsung sinkron tanpa perlu refresh halaman.
-
-4. **DELETE (Menghapus Data melalui Tombol Hapus)**
-   - Tombol **"🗑️ Hapus"** memunculkan modal dialog konfirmasi penghapusan.
-   - Request `DELETE /api/books/:id` menghapus data dari Neon PostgreSQL dengan `prisma.book.delete()`.
-   - Menghilangkan baris data dan memperbarui ringkasan statistik.
+- **Tampilkan Koleksi Buku (`GET /api/books` & `GET /api/books/stats/summary`)**: Menampilkan ringkasan statistik real-time (total judul, total stok, kategori berbeda, buku siap pinjam) serta daftar koleksi buku dari Neon PostgreSQL.
+- **Pencarian & Filter**: Pencarian live berdasarkan judul, penulis, atau ID buku, serta filter kategori dan status.
+- **Tambah Buku Baru (`POST /api/books`)**: Form React terkontrol dengan validasi input, indikator loading, dan pembaruan daftar otomatis setelah berhasil disimpan.
+- **Ubah Data Buku (`PUT /api/books/:id`)**: Modal edit dengan data terisi otomatis untuk memperbarui informasi buku langsung ke database Neon.
+- **Hapus Data Buku (`DELETE /api/books/:id`)**: Tombol hapus dengan dialog konfirmasi agar penghapusan data aman dan langsung menyinkronkan daftar.
+- **Penanganan Error**: Menampilkan pesan kesalahan yang jelas (banner + toast notification + tombol *Coba Lagi*) apabila permintaan ke backend gagal.
+- **Desain Responsif Tailwind CSS**: Menggunakan tata letak tabel di layar desktop dan kartu ringkas di layar ponsel (`mobile-first`) agar tetap nyaman dibaca.
 
 ---
 
-## 📁 Struktur Direktori Proyek
+## 📁 Struktur Folder
 
 ```text
 pustaka-express/
-├── controllers/
-│   └── bookController.js       # Controller CRUD Express menggunakan Prisma Client
-├── prisma/
-│   ├── migrations/             # Direktori migrasi Prisma
-│   ├── seed.js                 # Skrip seeder data awal ke Neon PostgreSQL
-│   └── schema.prisma           # Skema Prisma (Model Book & datasource PostgreSQL)
-├── public/
-│   ├── css/
-│   │   └── style.css           # Desain modern & responsif (Slate, Indigo & Neon theme)
-│   ├── js/
-│   │   └── app.js              # Interaktivitas antarmuka & integrasi Fetch API
-│   └── index.html              # Tampilan web semantik dengan indikator database
-├── routes/
-│   └── bookRoutes.js           # Rute API Express untuk operasi CRUD buku
-├── screenshots/                # Bukti pengujian aplikasi terhubung ke Neon PostgreSQL
-│   ├── 1_tampilan_web_get.png
-│   ├── 2_post_form_input.png
-│   ├── 3_post_sukses_tambah_data.png
-│   ├── 4_put_fitur_edit_modal.png
-│   ├── 5_put_sukses_ubah_data.png
-│   ├── 6_delete_konfirmasi_modal.png
-│   └── 7_delete_sukses_hapus_data.png
-├── src/
-│   ├── config/
-│   │   └── prisma.js           # Inisialisasi Prisma Client & Neon Adapter (@prisma/adapter-neon)
-│   └── generated/
-│       └── prisma/             # Generated Prisma Client
-├── .env                        # Variabel lingkungan koneksi Neon PostgreSQL
-├── .env.example                # Template variabel lingkungan
+├── backend/
+│   ├── prisma/
+│   │   ├── migrations/              # Direktori migrasi Prisma
+│   │   ├── schema.prisma            # Skema Prisma (Model Book, schema: pustaka)
+│   │   └── seed.js                  # Seeder data awal ke Neon PostgreSQL
+│   ├── src/
+│   │   ├── config/
+│   │   │   └── prisma.js            # Konfigurasi Prisma Client & Neon Adapter
+│   │   ├── controllers/
+│   │   │   └── bookController.js    # Controller CRUD Express (GET, POST, PUT, DELETE)
+│   │   ├── generated/
+│   │   │   └── prisma/              # Generated Prisma Client
+│   │   ├── routes/
+│   │   │   └── bookRoutes.js        # Routing endpoint /api/books
+│   │   └── server.js                # Entry point server Express
+│   ├── .env                         # Kredensial Neon lokal (tidak di-commit)
+│   ├── .env.example                 # Contoh variabel lingkungan backend
+│   ├── package.json
+│   ├── prisma.config.ts
+│   └── tsconfig.json
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── BookForm.jsx         # Form tambah buku (POST)
+│   │   │   ├── BookFormFields.jsx   # Komponen field form reusable
+│   │   │   ├── BookList.jsx         # Daftar buku responsif (tabel desktop & kartu mobile)
+│   │   │   ├── DeleteConfirmModal.jsx
+│   │   │   ├── EditBookModal.jsx    # Modal ubah data buku (PUT)
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── StatsGrid.jsx
+│   │   │   └── Toast.jsx
+│   │   ├── constants/
+│   │   │   └── books.js
+│   │   ├── services/
+│   │   │   └── bookApi.js           # Klien Fetch API ke endpoint Express
+│   │   ├── App.jsx
+│   │   ├── index.css                # Konfigurasi Tailwind CSS v4
+│   │   └── main.jsx
+│   ├── .env.example                 # Contoh konfigurasi URL API opsional
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js               # Proxy /api ke backend Express
+├── screenshots/                     # Tangkapan layar aplikasi React + Tailwind
 ├── .gitignore
-├── package.json
-├── prisma7.config.ts           # Konfigurasi Prisma 7
-├── README.md
-├── server.js                   # Server utama Express.js
-├── take-screenshots.js         # Skrip otomatis pengujian & tangkapan layar
-└── tsconfig.json
+├── package.json                     # Script bantu di root proyek
+└── README.md
 ```
 
 ---
 
-## ⚙️ Konfigurasi Database (Neon PostgreSQL)
+## ⚙️ Konfigurasi Variabel Lingkungan
 
-File `.env` berisi URL koneksi ke cloud database Neon PostgreSQL:
-```env
-PORT=3000
-DATABASE_URL="postgresql://neondb_owner:npg_9RLdwOtCn8xq@ep-frosty-snow-aos88kvb-pooler.c-2.ap-southeast-1.aws.neon.tech/mlbb_shop?sslmode=require&channel_binding=require&schema=pustaka"
-DIRECT_URL="postgresql://neondb_owner:npg_9RLdwOtCn8xq@ep-frosty-snow-aos88kvb.c-2.ap-southeast-1.aws.neon.tech/mlbb_shop?sslmode=require&channel_binding=require&schema=pustaka"
-```
-> [!NOTE]
-> Database menggunakan skema PostgreSQL terisolasi `schema=pustaka` sehingga tidak mengganggu tabel lain yang ada di database.
+1. Salin file contoh `backend/.env.example` menjadi `backend/.env`:
+   ```bash
+   cp backend/.env.example backend/.env
+   ```
+2. Isi `DATABASE_URL` dan `DIRECT_URL` pada `backend/.env` menggunakan connection string Neon PostgreSQL milik Anda (jangan pernah meng-commit file `.env` asli ke GitHub).
+3. *(Opsional)* Untuk frontend, Vite sudah mengarahkan permintaan `/api` ke `http://127.0.0.1:3000` melalui proxy di `frontend/vite.config.js`. Jika ingin menentukan URL backend terpisah, salin `frontend/.env.example` menjadi `frontend/.env`.
 
 ---
 
-## 🚀 Cara Menjalankan Aplikasi
+## 🚀 Langkah Menjalankan Aplikasi
 
 ### 1. Instal Dependensi
+Dari root proyek:
 ```bash
-npm install
+npm run install:all
+```
+Atau secara terpisah:
+```bash
+cd backend && npm install
+cd ../frontend && npm install
 ```
 
-### 2. Generate Prisma Client (Opsional jika baru clone)
+### 2. Siapkan Prisma & Database Neon (Jika Baru Clone)
 ```bash
+cd backend
 npm run prisma:generate
-```
-
-### 3. Sinkronisasi Skema Database ke Neon (Opsional)
-```bash
 npm run prisma:push
-```
-
-### 4. Seeding Data Awal (Opsional)
-```bash
 npm run prisma:seed
 ```
 
-### 5. Jalankan Server
+### 3. Jalankan Backend (Express + Prisma + Neon)
+Buka terminal pertama:
 ```bash
-npm start
-```
-Atau dalam mode pengembang (auto-reload):
-```bash
+cd backend
 npm run dev
 ```
+Server API berjalan di `http://localhost:3000` (endpoint utama: `http://localhost:3000/api/books`).
 
-### 6. Akses Antarmuka Web
-Buka browser pada:
+### 4. Jalankan Frontend (React + Vite + Tailwind CSS)
+Buka terminal kedua:
+```bash
+cd frontend
+npm run dev
 ```
-http://localhost:3000
+Lalu buka browser ke `http://127.0.0.1:5173`.
+
+> Alternatif dari folder root, Anda juga bisa menjalankan `npm run dev:backend` pada terminal pertama dan `npm run dev:frontend` pada terminal kedua.
+
+### 5. Build Produksi Frontend *(Opsional)*
+```bash
+npm run build:frontend
 ```
+Jika `frontend/dist` tersedia, server Express pada `backend/src/server.js` otomatis dapat menyajikan hasil build tersebut.
 
 ---
 
-## 📡 Dokumentasi Endpoint REST API
+## 📡 Endpoint REST API (Backend Week 10)
 
 | Method | Endpoint | Deskripsi |
 | :--- | :--- | :--- |
-| `GET` | `/api/books` | Menampilkan seluruh data buku dari Neon PostgreSQL |
+| `GET` | `/api/books` | Mengambil seluruh data buku (mendukung query `search`, `category`, `status`) |
 | `GET` | `/api/books/:id` | Mengambil detail buku berdasarkan ID |
-| `GET` | `/api/books/stats/summary` | Mengambil ringkasan statistik koleksi buku |
-| `POST` | `/api/books` | Menyimpan buku baru ke Neon PostgreSQL |
-| `PUT` | `/api/books/:id` | Mengubah data buku di Neon PostgreSQL |
-| `DELETE` | `/api/books/:id` | Menghapus buku dari Neon PostgreSQL |
+| `GET` | `/api/books/stats/summary` | Mengambil ringkasan statistik buku |
+| `POST` | `/api/books` | Menambahkan buku baru ke Neon PostgreSQL |
+| `PUT` | `/api/books/:id` | Mengubah data buku berdasarkan ID |
+| `DELETE` | `/api/books/:id` | Menghapus data buku berdasarkan ID |
 
 ---
 
-## 📸 Dokumentasi Screenshot (Pengujian Neon PostgreSQL)
+## 📸 Tangkapan Layar Aplikasi
 
-Semua bukti visual tersimpan dalam direktori `screenshots/`:
+### 1. Halaman Utama — Daftar Data & Statistik (Desktop)
+![Halaman Utama Desktop](screenshots/1_halaman_utama.png)
 
-1. **`1_tampilan_web_get.png`**: Tampilan seluruh data buku yang diambil secara live dari cloud database Neon PostgreSQL dengan badge indikator `Express.js + Prisma` & `Neon PostgreSQL`.
-2. **`2_post_form_input.png`**: Formulir penambahan data baru yang diisi pengguna.
-3. **`3_post_sukses_tambah_data.png`**: Data baru berhasil masuk ke Neon PostgreSQL via Prisma dan langsung tampil di urutan paling atas tabel dengan toast sukses.
-4. **`4_put_fitur_edit_modal.png`**: Modal dialog edit data dengan nilai buku yang otomatis dimuat dari database.
-5. **`5_put_sukses_ubah_data.png`**: Perubahan berhasil disimpan ke database Neon PostgreSQL dan tabel langsung terupdate.
-6. **`6_delete_konfirmasi_modal.png`**: Dialog konfirmasi penghapusan data buku.
-7. **`7_delete_sukses_hapus_data.png`**: Data berhasil dihapus dari Neon PostgreSQL via Prisma dan notifikasi muncul.
+### 2. Form Tambah Buku Baru (`POST /api/books`)
+![Form Tambah Buku](screenshots/2_form_tambah_data.png)
+
+### 3. Modal Edit Data Buku (`PUT /api/books/:id`)
+![Modal Edit Buku](screenshots/3_modal_edit_data.png)
+
+### 4. Hasil Perubahan Data Setelah Halaman Dimuat Ulang
+![Hasil Perubahan Data](screenshots/4_hasil_perubahan_data.png)
+
+### 5. Tampilan Responsif Layar Ponsel (Mobile)
+![Tampilan Mobile](screenshots/5_tampilan_mobile.png)
